@@ -17,7 +17,7 @@
   --shadow: 0 28px 80px rgba(0, 0, 0, 0.3);
   --max: 1160px;
   --nav-height: 78px;
-  --font: "Space Grotesk", sans-serif;
+  --font: "Be Vietnam Pro", sans-serif;
   --mono: "DM Mono", monospace;
 }
 
@@ -1975,3 +1975,56 @@ img {
     transform: none;
   }
 }
+
+/* Portfolio intern: nội dung tiếng Việt và dự án nổi bật. */
+.hero h1 { font-size: clamp(46px, 6.2vw, 86px); line-height: 1.2; letter-spacing: -.055em; }
+.hero__lead { font-size: 18px; line-height: 1.85; max-width: 540px; }
+.hero__hello { font-size: 22px; }
+.eyebrow { flex-wrap: wrap; font-family: var(--font); font-size: 11px; letter-spacing: .08em; }
+.hero__floating--availability { font-size: 12px; }
+.hero__floating--code strong { font-size: 17px; }
+.section-heading h2, .contact-copy h2 { font-size: clamp(30px, 4vw, 52px); line-height: 1.35; letter-spacing: -.045em; }
+.section-heading__aside { font-size: 16px; }
+.project-card--featured { grid-column: 1 / -1; display: grid; grid-template-columns: .9fr 1.1fr; gap: 34px; padding: 28px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--bg-soft); }
+.project-card--featured[hidden] { display: none; }
+.project-status { color: var(--accent); }
+.project-description { color: var(--text-muted); font-size: 15px; line-height: 1.85; }
+.project-story { margin: 22px 0; display: grid; gap: 16px; font-size: 14px; line-height: 1.85; }
+.project-story dt { color: var(--text); font-weight: 600; margin-bottom: 3px; }
+.project-story dd { color: var(--text-muted); margin: 0; }
+.project-disclosure { margin-top: 14px; color: var(--text-muted); font-size: 12px; }
+.pa-preview { display: flex; flex-direction: column; justify-content: space-between; min-height: 440px; padding: 25px; border-radius: 9px; background: #ece2d0; color: #382d23; overflow: hidden; }
+.pa-preview__top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 10px; letter-spacing: .08em; font-weight: 700; }
+.pa-preview__body p { font-size: clamp(24px, 3vw, 36px); line-height: 1.5; letter-spacing: -.04em; font-weight: 600; }
+.pa-preview__body em { color: #875338; font-style: normal; }
+.pa-preview__cup { display: block; font-size: 66px; line-height: 1.4; }
+.pa-preview__flow { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; font-size: 11px; }
+.pa-preview__flow span { border: 1px solid #bca98b; padding: 7px 8px; border-radius: 5px; }
+.pa-preview small { margin-top: 12px; font-size: 10px; color: #665542; }
+.about-copy__lead { font-size: 23px; }
+.about-copy > p { line-height: 1.9; }
+.personal-note { font-size: 15px; color: var(--text-muted); border-top: 1px solid var(--line); padding-top: 20px; }
+.workflow-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.workflow-grid h3 { font-size: 20px; margin-top: 24px; }
+.workflow-grid p, .project-stack p { font-size: 15px; color: var(--text-muted); }
+.project-stack { margin-top: 38px; }
+.project-stack .skill-group { min-width: 0; }
+.contact-email { font-size: clamp(14px, 2vw, 24px); overflow-wrap: anywhere; }
+.contact-copy > p, .contact-form { font-size: 16px; }
+.achievement-row h3 { font-family: var(--font); }
+.achievement-row p { font-size: 15px; }
+.nav-links { gap: 20px; }
+.nav-link { font-size: 14px; }
+@media(max-width: 900px) { .project-card--featured { grid-template-columns: 1fr; } .pa-preview { min-height: 360px; } .workflow-grid { grid-template-columns: 1fr; } .hero h1 { font-size: clamp(44px, 8vw, 70px); } }
+@media(max-width: 600px) { .project-card--featured { padding: 18px; gap: 20px; } .pa-preview { padding: 20px; min-height: 340px; } .hero h1 { font-size: clamp(38px, 10vw, 56px); } .hero__lead { font-size: 16px; } .hero__actions { gap: 14px; } .hero__floating--availability { font-size: 10px; } .project-card__meta { flex-wrap: wrap; gap: 6px; } .about-facts { grid-template-columns: 1fr; } .section-heading h2 { font-size: 30px; } }
+
+@media(max-width: 600px) { .hero__orbit { display: none; } }
+
+.about-photo__caption { max-width: calc(100% - 32px); white-space: normal; overflow-wrap: anywhere; font-size: 10px; }
+@media(max-width: 600px) { .achievement-row__year { display: block; grid-column: 2; justify-self: start; } }
+@media(max-width: 600px) { .about-photo__caption { right: 12px; } }
+
+.about-layout--compact { display: block; max-width: 820px; }
+.about-layout--compact .about-copy__lead { font-size: clamp(20px, 2.5vw, 28px); }
+
+.pa-demo-link { margin-top: 20px; }

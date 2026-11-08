@@ -23,7 +23,7 @@
     }
     themeToggle?.setAttribute(
       "aria-label",
-      theme === "dark" ? "Switch to light theme" : "Switch to dark theme",
+      theme === "dark" ? "Chuyển giao diện sáng" : "Chuyển giao diện tối",
     );
     document
       .querySelector('meta[name="theme-color"]')
@@ -49,7 +49,7 @@
 
   const closeMenu = () => {
     menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", "Open navigation");
+    menuToggle?.setAttribute("aria-label", "Mở menu");
     nav?.classList.remove("is-open");
   };
   menuToggle?.addEventListener("click", () => {
@@ -57,7 +57,7 @@
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute(
       "aria-label",
-      open ? "Close navigation" : "Open navigation",
+      open ? "Đóng menu" : "Mở menu",
     );
     nav?.classList.toggle("is-open", open);
   });
@@ -147,32 +147,6 @@
     sections.forEach((section) => sectionObserver.observe(section));
   }
 
-  const countUp = (element) => {
-    const target = Number(element.dataset.count);
-    const suffix = element.dataset.suffix || "";
-    const duration = prefersReducedMotion ? 0 : 900;
-    const start = performance.now();
-    const tick = (now) => {
-      const progress = duration ? Math.min(1, (now - start) / duration) : 1;
-      const eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = `${Math.round(target * eased)}${suffix}`;
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  const stats = document.querySelector(".stats-grid");
-  if (stats && "IntersectionObserver" in window) {
-    const statsObserver = new IntersectionObserver(
-      (entries, observer) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        stats.querySelectorAll("[data-count]").forEach(countUp);
-        observer.disconnect();
-      },
-      { threshold: 0.25 },
-    );
-    statsObserver.observe(stats);
-  } else document.querySelectorAll("[data-count]").forEach(countUp);
-
   const projectCards = [...document.querySelectorAll(".project-card")];
   const emptyState = document.querySelector(".projects-empty");
   const projectSearch = document.querySelector("#project-search");
@@ -194,8 +168,8 @@
     });
     if (emptyState) {
       emptyState.textContent = query
-        ? "No projects match your search."
-        : "No projects in this category yet";
+        ? "Không có dự án khớp với tìm kiếm của bạn."
+        : "Chưa có dự án trong danh mục này.";
       emptyState.hidden = visibleCount > 0;
     }
   };
@@ -233,17 +207,17 @@
       const form = event.currentTarget;
       if (!form.reportValidity()) return;
       const data = new FormData(form);
-      const subject = `Portfolio inquiry — ${data.get("service")}`;
+      const subject = `Liên hệ thực tập — ${data.get("service")}`;
       const body = [
-        `Name: ${data.get("name")}`,
+        `Họ tên: ${data.get("name")}`,
         `Email: ${data.get("email")}`,
-        `Topic: ${data.get("service")}`,
+        `Chủ đề: ${data.get("service")}`,
         "",
-        "Message:",
+        "Lời nhắn:",
         data.get("details"),
       ].join("\n");
       const mailto = `mailto:hoducminh10@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      showToast("Opening your email app…");
+      showToast("Đang mở ứng dụng email để bạn gửi thư…");
       window.location.href = mailto;
     });
 })();
