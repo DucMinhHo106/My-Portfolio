@@ -222,7 +222,7 @@
       const form = event.currentTarget;
       if (!form.reportValidity()) return;
       const data = new FormData(form);
-      const subject = `Liên hệ thực tập — ${data.get("service")}`;
+      const subject = `Liên hệ — ${data.get("service")}`;
       const body = [
         `Họ tên: ${data.get("name")}`,
         `Email: ${data.get("email")}`,
@@ -231,6 +231,13 @@
         "Lời nhắn:",
         data.get("details"),
       ].join("\n");
+      if (event.submitter?.value === "gmail") {
+        const params = new URLSearchParams({
+          view: "cm", fs: "1", to: "hoducminh10@gmail.com", su: subject, body,
+        });
+        window.open("https://mail.google.com/mail/?" + params, "_blank", "noopener,noreferrer");
+        return;
+      }
       const mailto = `mailto:hoducminh10@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       showToast("Đang mở ứng dụng email để bạn gửi thư…");
       window.location.href = mailto;
