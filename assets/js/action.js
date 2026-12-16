@@ -155,6 +155,17 @@
     filterButtons.find((button) => button.classList.contains("is-active"))
       ?.dataset.filter || "all";
 
+  const more = document.createElement("button");
+  more.className = "button button--primary";
+  more.setAttribute("aria-controls", "project-grid");
+  more.style.margin = "28px auto";
+  document.getElementById("project-grid").after(more);
+  document.querySelector('[data-filter="all"] span').textContent = String(projectCards.length).padStart(2, "0");
+  let expanded = false;
+  more.onclick = () => {
+    expanded = !expanded;
+    applyProjectFilters();
+  };
   const applyProjectFilters = () => {
     const query = (projectSearch?.value || "").trim().toLowerCase();
     let visibleCount = 0;
@@ -163,9 +174,12 @@
       const matchesCategory =
         activeFilter === "all" || card.dataset.category === activeFilter;
       const visible = matchesCategory && name.includes(query);
-      card.hidden = !visible;
+      card.hidden = !visible || (!expanded && visibleCount >= 2);
       if (visible) visibleCount += 1;
     });
+    more.style.display = visibleCount > 2 ? "flex" : "none";
+    more.textContent = expanded ? "Show Less" : "Show More";
+    more.setAttribute("aria-expanded", String(expanded));
     if (emptyState) {
       emptyState.textContent = query
         ? "Không có dự án khớp với tìm kiếm của bạn."
@@ -176,6 +190,7 @@
 
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
+      expanded = false;
       activeFilter = button.dataset.filter;
       filterButtons.forEach((item) => {
         const active = item === button;
@@ -185,7 +200,7 @@
       applyProjectFilters();
     });
   });
-  projectSearch?.addEventListener("input", applyProjectFilters);
+  projectSearch?.addEventListener("input", () => { expanded = false; applyProjectFilters(); });
   applyProjectFilters();
 
   let toastTimer;
