@@ -331,6 +331,8 @@ img {
   display: none;
 }
 
+main { overflow-x: clip; }
+
 .hero {
   position: relative;
   min-height: min(880px, 100svh);
